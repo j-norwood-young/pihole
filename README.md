@@ -12,7 +12,7 @@ A Docker Compose configuration for running dual Pi-hole instances - one for eth0
 
 2. **Start Pi-hole instances**:
    ```bash
-   docker-compose up -d
+   docker compose up -d
    ```
 
 3. **Access Admin Panels**:
@@ -76,12 +76,12 @@ iptables -t nat -A PREROUTING -i eth1 -p tcp --dport 53 -j REDIRECT --to-port 90
 
 ## Usage
 
-- **Start**: `docker-compose up -d`
-- **Stop**: `docker-compose down`
+- **Start**: `docker compose up -d`
+- **Stop**: `docker compose down`
 - **Logs**: 
-  - `docker-compose logs -f pihole-1` (eth0 network)
-  - `docker-compose logs -f pihole-2` (eth1 network)
-- **Update**: `docker-compose pull && docker-compose up -d`
+  - `docker compose logs -f pihole-1` (eth0 network)
+  - `docker compose logs -f pihole-2` (eth1 network)
+- **Update**: `docker compose pull && docker compose up -d`
 
 ## Testing
 
