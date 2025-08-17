@@ -4,10 +4,11 @@ A Docker Compose configuration for running dual Pi-hole instances - one for eth0
 
 ## Quick Start
 
-1. **Update Configuration**: Edit `docker-compose.yml` and change:
-   - `WEBPASSWORD`: Set your admin password
-   - `ServerIP`: Set your server's IP address for each network
-   - `TZ`: Set your timezone
+1. **Configure Environment**: Copy `.env.example` to `.env` and update:
+   - `PIHOLE_PASSWORD`: Set your admin password
+   - `SERVER_IP_1`: Set your server's IP address for eth0 network
+   - `SERVER_IP_2`: Set your server's IP address for eth1 network
+   - `TIMEZONE`: Set your timezone
 
 2. **Start Pi-hole instances**:
    ```bash
@@ -17,16 +18,23 @@ A Docker Compose configuration for running dual Pi-hole instances - one for eth0
 3. **Access Admin Panels**:
    - **Pi-hole 1 (eth0)**: `http://your-server-ip:8080/admin`
    - **Pi-hole 2 (eth1)**: `http://your-server-ip:9080/admin`
-   - Password: The value you set for `WEBPASSWORD`
+   - Password: The value you set for `PIHOLE_PASSWORD`
 
 ## Configuration
 
+### Environment Setup
+The configuration uses environment variables loaded from a `.env` file. This provides better security and easier configuration management.
+
+**Important**: Never commit your `.env` file to version control. The `.env.example` file is provided as a template. The `.env` file is already included in `.gitignore` to prevent accidental commits.
+
 ### Environment Variables
-- `WEBPASSWORD`: Admin interface password
+- `PIHOLE_PASSWORD`: Admin interface password
 - `DNS1`, `DNS2`: Upstream DNS servers
-- `ServerIP`: Your server's IP address for each network
-- `TZ`: Timezone
+- `SERVER_IP_1`: Your server's IP address for eth0 network
+- `SERVER_IP_2`: Your server's IP address for eth1 network
+- `TIMEZONE`: Timezone
 - `VIRTUAL_HOST`: Virtual hostname
+- `PROXY_LOCATION`: Proxy location setting
 
 ### Ports
 
