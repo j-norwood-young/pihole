@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  pihole-1:
+    container_name: pihole-1
+    image: pihole/pihole:latest
+    ports:
+      - "8053:53/tcp"    # Different port for eth0 Pi-hole
+      - "8053:53/udp"
+      - "8080:80/tcp"
+      - "8443:443/tcp"
+    environment:
+      TZ: '${TIMEZONE}'
+      WEBPASSWORD: '${PIHOLE_PASSWORD}'
+      DNS1: '${DNS1}'
+      DNS2: '${DNS2}'
+      VIRTUAL_HOST: '${VIRTUAL_HOST}'
+      PROXY_LOCATION: '${PROXY_LOCATION}'
+      ServerIP: '${SERVER_IP_1}'
+    volumes:
+      - './etc-pihole-1:/etc/pihole'
+      - './etc-dnsmasq.d-1:/etc/dnsmasq.d'
+    restart: unless-stopped
+    networks:
+      - pihole_1_net
+  
+  pihole-2:
+    container_name: pihole-2
+    image: pihole/pihole:latest
+    ports:
+      - "9053:53/tcp"    # Different port for eth1 Pi-hole
+      - "9053:53/udp"
+      - "9080:80/tcp"
+      - "9443:443/tcp"
+    environment:
+      TZ: '${TIMEZONE}'
+      WEBPASSWORD: '${PIHOLE_PASSWORD}'
+      DNS1: '${DNS1}'
+      DNS2: '${DNS2}'
+      VIRTUAL_HOST: '${VIRTUAL_HOST}'
+      PROXY_LOCATION: '${PROXY_LOCATION}'
+      ServerIP: '${SERVER_IP_2}'
+    volumes:
+      - './etc-pihole-2:/etc/pihole'
+      - './etc-dnsmasq.d-2:/etc/dnsmasq.d'
+    restart: unless-stopped
+    networks:
+      - pihole_2_net
+
+networks:
+  pihole_1_net:
+  pihole_2_net:
