@@ -66,13 +66,28 @@ To route DNS queries to the correct Pi-hole based on source interface, you'll ne
 
 ```bash
 # Route DNS queries from eth0 to Pi-hole 1 (port 8053)
-iptables -t nat -A PREROUTING -i eth0 -p udp --dport 53 -j REDIRECT --to-port 8053
-iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 53 -j REDIRECT --to-port 8053
+sudo iptables -t nat -A PREROUTING -i eth0 -p udp --dport 53 -j REDIRECT --to-port 8053
+sudo iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 53 -j REDIRECT --to-port 8053
 
 # Route DNS queries from eth1 to Pi-hole 2 (port 9053)
-iptables -t nat -A PREROUTING -i eth1 -p udp --dport 53 -j REDIRECT --to-port 9053
-iptables -t nat -A PREROUTING -i eth1 -p tcp --dport 53 -j REDIRECT --to-port 9053
+sudo iptables -t nat -A PREROUTING -i eth1 -p udp --dport 53 -j REDIRECT --to-port 9053
+sudo iptables -t nat -A PREROUTING -i eth1 -p tcp --dport 53 -j REDIRECT --to-port 9053
 ```
+
+### Making iptables Changes Permanent on Debian Bookworm
+
+The iptables rules above are temporary and will be lost after a reboot. To make them permanent on Debian Bookworm:
+
+1. **Install iptables-persistent**:
+   ```bash
+   sudo apt update
+   sudo apt install iptables-persistent
+   ```
+
+2. **Save current iptables rules**:
+   ```bash
+   sudo netfilter-persistent save
+   ```
 
 ## Usage
 

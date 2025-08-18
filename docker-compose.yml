@@ -9,6 +9,8 @@ services:
       - "8053:53/udp"
       - "8080:80/tcp"
       - "8443:443/tcp"
+    env_file:
+      - ./.env
     environment:
       TZ: '${TIMEZONE}'
       WEBPASSWORD: '${PIHOLE_PASSWORD}'
@@ -32,6 +34,8 @@ services:
       - "9053:53/udp"
       - "9080:80/tcp"
       - "9443:443/tcp"
+    env_file:
+      - ./.env
     environment:
       TZ: '${TIMEZONE}'
       WEBPASSWORD: '${PIHOLE_PASSWORD}'
